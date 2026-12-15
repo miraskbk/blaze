@@ -3,6 +3,7 @@
 #include <fstream>
 #include <sstream>
 #include <cstdlib>
+#include "generation.hpp"
 
 int main(int argc, const char **argv) {
     if (argc != 2) {
@@ -20,6 +21,15 @@ int main(int argc, const char **argv) {
 
     std::string contents = contents_stream.str();
     auto tokens = tokenize(contents);
+
+    //assembly to the terminal
+    std::string output_asm = generate(tokens);
+    std::cout << output_asm << std::endl;
+
+    std::ofstream file_asm("test1.s");
+    file_asm << output_asm;
+    file_asm.close();
+
 
     return EXIT_SUCCESS;
 }

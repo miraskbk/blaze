@@ -2,4 +2,6 @@
 .align 2
 
 _main:
-    mov x1, #5
+    mov x0, #10
+    mov x16, #1
+    svc #0x80
