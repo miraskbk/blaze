@@ -1,31 +1,10 @@
 #include <iostream>
-#include <sstream>
-#include <vector>
+#include "tokenizer.hpp"
 #include <fstream>
-#include <optional>
+#include <sstream>
+#include <cstdlib>
 
-enum class TokenType {
-    _return,
-    int_lit,
-    semi
-};
-
-struct Token {
-    TokenType type;
-    std::optional<std::string> value;
-};
-
-std::vector<Token> tokenize(const std::string& str) {
-    if () {
-        std::cerr << "Unexpected behaviour: empty file" << std::endl;
-    }
-    for (char c : str) {
-
-    }
-}
-
-
-int main(int argc, const char** argv) {
+int main(int argc, const char **argv) {
     if (argc != 2) {
         std::cerr << "Incorrect usage. Correct usage is..." << std::endl;
         std::cerr << "blaze <input.bz>" << std::endl;
@@ -40,9 +19,7 @@ int main(int argc, const char** argv) {
 
 
     std::string contents = contents_stream.str();
-
-
-
+    auto tokens = tokenize(contents);
 
     return EXIT_SUCCESS;
 }
