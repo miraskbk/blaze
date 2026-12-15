@@ -27,7 +27,7 @@ cmake --build .
 ## Status
 - [x] Tokenizer
 - [x] codegen for `return <integer>;`
-- [] parser
+- [x] parser
 - arithmetic operations
 - variables
 - if/else
