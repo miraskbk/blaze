@@ -1,1 +1,34 @@
-## a c++ compiler for blaze (blz)
+# blaze
+
+A compiler for my own language in c++. Compiles `.bz` files to ARM64 asm for macOS.
+
+## Example
+`test.bz`:
+
+```
+return 10;
+```
+
+```
+$ ./blaze test.bz
+Executing...
+Exit code: 10
+```
+
+
+## Build
+```
+mkdir build && cd build
+cmake ..
+cmake --build .
+./blaze ../test.bz
+```
+
+## Status
+- [x] Tokenizer
+- [x] codegen for `return <integer>;`
+- [] parser
+- arithmetic operations
+- variables
+- if/else
+- functions
