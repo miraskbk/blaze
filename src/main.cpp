@@ -36,7 +36,8 @@ int main(int argc, const char **argv) {
     auto tokens = tokenizer.tokenize();
 
     //calling parser to get AST
-    auto program = parse(tokens);
+    Parser parser(tokens);
+    auto program = parser.parse();
 
     //assembly to the terminal
     std::string output_asm = generate(program);
