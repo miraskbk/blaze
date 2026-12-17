@@ -10,6 +10,11 @@ struct NodeExpr;
 
 
 
+enum class BinOper {
+    add,
+    sub
+};
+
 
 
 
@@ -17,14 +22,15 @@ struct NodeIntLit {
     std::string int_val;
 };
 
-struct NodeAdd {
+struct NodeBinExpr {
+    BinOper oper;
     std::unique_ptr<NodeExpr> lhs;
     std::unique_ptr<NodeExpr> rhs;
 };
 
 
 struct NodeExpr {
-    std::variant<NodeIntLit, NodeAdd> var;
+    std::variant<NodeIntLit, NodeBinExpr> var;
 };
 
 struct NodeStmt {

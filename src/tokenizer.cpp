@@ -52,6 +52,9 @@ std::vector<Token> Tokenizer::tokenize() {
         } else if (peek().value() == '+') {
             tokens.push_back({.type = TokenType::plus});
             consume();
+        } else if (peek().value() == '-') {
+            tokens.push_back({.type = TokenType::minus});
+            consume();
         } else if (isspace(static_cast<unsigned char>(peek().value()))) {
             consume();
         } else {

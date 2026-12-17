@@ -40,15 +40,20 @@ NodeExpr Parser::parse_int_lit() {
 NodeExpr Parser::parse_expr() {
     NodeExpr expr = parse_int_lit();
 
-    while (peek().has_value() && peek().value().type == TokenType::plus) {
-        consume();
+    while (peek().has_value() && (peek().value().type == TokenType::plus || peek().value().type == TokenType::minus)) {
+        auto oper_type = consume();
         NodeExpr rhs = parse_int_lit();
 
-        NodeAdd node_add;
-        node_add.lhs = std::make_unique<NodeExpr>(std::move(expr));
-        node_add.rhs = std::make_unique<NodeExpr>(std::move(rhs));
+        NodeBinExpr node_bin_expr;
+        if (oper_type.type == TokenType::plus) {
+            node_bin_expr.oper = BinOper::add;
+        } else {
+            node_bin_expr.oper = BinOper::sub;
+        }
+        node_bin_expr.lhs = std::make_unique<NodeExpr>(std::move(expr));
+        node_bin_expr.rhs = std::make_unique<NodeExpr>(std::move(rhs));
 
-        expr.var = std::move(node_add);
+        expr.var = std::move(node_bin_expr);
     }
 
     return expr;

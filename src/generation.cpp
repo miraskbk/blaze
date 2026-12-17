@@ -11,13 +11,21 @@ static void gen_expr(const NodeExpr &expr, std::stringstream &out) {
     if (std::holds_alternative<NodeIntLit>(expr.var)) {
         const auto &int_value = std::get<NodeIntLit>(expr.var);
         out << "    mov x0, #" << int_value.int_val << "\n";
-    } else if (std::holds_alternative<NodeAdd>(expr.var)) {
-        const auto &add = std::get<NodeAdd>(expr.var);
-        gen_expr(*add.lhs, out);
+    } else if (std::holds_alternative<NodeBinExpr>(expr.var)) {
+        const auto &bin_expr = std::get<NodeBinExpr>(expr.var);
+        gen_expr(*bin_expr.lhs, out);
         out << "    str x0, [sp, #-16]!" << "\n";
-        gen_expr(*add.rhs, out);
+        gen_expr(*bin_expr.rhs, out);
         out << "    ldr x1, [sp], #16" << "\n";
-        out << "    add x0, x0, x1" << "\n";
+        switch (bin_expr.oper) {
+            case BinOper::add:
+                out << "    add x0, x0, x1" << "\n";
+                break;
+
+            case BinOper::sub:
+                out << "    sub x0, x1, x0" << "\n";
+                break;
+        }
     }
 }
 
