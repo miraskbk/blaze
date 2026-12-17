@@ -8,7 +8,9 @@ add_executable(blaze
         src/tokenizer.hpp
         src/tokenizer.cpp
         src/generation.cpp
-        src/generation.hpp)
+        src/generation.hpp
+        src/parser.cpp
+        src/parser.hpp)
 target_sources(blaze
     PRIVATE
         src/main.cpp

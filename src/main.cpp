@@ -31,9 +31,11 @@ int main(int argc, const char **argv) {
 
     //getting tokens
     std::string contents = contents_stream.str();
-    auto tokens = tokenize(contents);
 
+    Tokenizer tokenizer(contents);
+    auto tokens = tokenizer.tokenize();
 
+    //calling parser to get AST
     auto program = parse(tokens);
 
     //assembly to the terminal
@@ -42,12 +44,6 @@ int main(int argc, const char **argv) {
     std::ofstream file_asm("out.s");
     file_asm << output_asm;
     file_asm.close();
-
-
-
-
-
-
 
 
     //combining asm output with executing

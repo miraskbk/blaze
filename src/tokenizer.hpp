@@ -3,10 +3,12 @@
 #include <vector>
 #include <string>
 
+
 enum class TokenType {
     _return,
     int_lit,
-    semi
+    semi,
+    plus
 };
 
 struct Token {
@@ -14,4 +16,20 @@ struct Token {
     std::optional<std::string> value;
 };
 
-std::vector<Token> tokenize(const std::string& str);
+class Tokenizer {
+public:
+    explicit Tokenizer(std::string src)
+        : src_string(std::move(src)) {
+    }
+
+
+    std::vector<Token> tokenize();
+
+private:
+    std::string src_string;
+    size_t ch_index = 0;
+
+    [[nodiscard]] std::optional<char> peek(size_t offset = 0) const;
+
+    char consume();
+};
