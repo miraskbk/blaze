@@ -1,12 +1,30 @@
 #pragma once
-#include "tokenizer.hpp"
+#include <memory>
+#include <variant>
 #include <vector>
 
-//<program> -> <statement>
-//<statement> -> "return" <expression> ";"
-//<expression> -> <int>
-struct NodeExpr {
+#include "tokenizer.hpp"
+
+
+struct NodeExpr;
+
+
+
+
+
+
+struct NodeIntLit {
     std::string int_val;
+};
+
+struct NodeAdd {
+    std::unique_ptr<NodeExpr> lhs;
+    std::unique_ptr<NodeExpr> rhs;
+};
+
+
+struct NodeExpr {
+    std::variant<NodeIntLit, NodeAdd> var;
 };
 
 struct NodeStmt {
@@ -37,4 +55,6 @@ private:
     NodeStmt parse_stmt();
 
     NodeExpr parse_expr();
+
+    NodeExpr parse_int_lit();
 };

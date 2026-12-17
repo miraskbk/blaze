@@ -8,7 +8,8 @@ enum class TokenType {
     _return,
     int_lit,
     semi,
-    plus
+    plus,
+    minus
 };
 
 struct Token {

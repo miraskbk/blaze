@@ -20,17 +20,38 @@ Token Parser::consume() {
     return curr_token;
 }
 
-
-NodeExpr Parser::parse_expr() {
-    if (peek().has_value() && peek().value().type == TokenType::int_lit) {
-        auto int_token = consume();
-        NodeExpr expr;
-        expr.int_val = int_token.value.value();
-        return expr;
-    } else {
+NodeExpr Parser::parse_int_lit() {
+    if (!peek().has_value() || peek().value().type != TokenType::int_lit) {
         std::cerr << "Expected integer" << std::endl;
         exit(EXIT_FAILURE);
     }
+    auto int_token = consume();
+
+    NodeIntLit int_value;
+    int_value.int_val = int_token.value.value();
+
+    NodeExpr expr;
+    expr.var = std::move(int_value);
+
+    return expr;
+}
+
+
+NodeExpr Parser::parse_expr() {
+    NodeExpr expr = parse_int_lit();
+
+    while (peek().has_value() && peek().value().type == TokenType::plus) {
+        consume();
+        NodeExpr rhs = parse_int_lit();
+
+        NodeAdd node_add;
+        node_add.lhs = std::make_unique<NodeExpr>(std::move(expr));
+        node_add.rhs = std::make_unique<NodeExpr>(std::move(rhs));
+
+        expr.var = std::move(node_add);
+    }
+
+    return expr;
 }
 
 NodeStmt Parser::parse_stmt() {
@@ -48,7 +69,7 @@ NodeStmt Parser::parse_stmt() {
             exit(EXIT_FAILURE);
         }
     } else {
-        std::cerr << "Expected return" << std::endl;
+        std::cerr << "Expected 'return'" << std::endl;
         exit(EXIT_FAILURE);
     }
     return stmt;
@@ -58,10 +79,10 @@ NodeStmt Parser::parse_stmt() {
 NodeProgram Parser::parse() {
     NodeProgram program;
 
-    auto const stmt = parse_stmt();
+    auto stmt = parse_stmt();
 
     if (!peek().has_value()) {
-        program.stmt = stmt;
+        program.stmt = std::move(stmt);
     } else {
         std::cerr << "Unexpected token " << std::endl;
         exit(EXIT_FAILURE);
