@@ -28,7 +28,7 @@ cmake --build .
 - [x] Tokenizer
 - [x] codegen for `return <integer>;`
 - [x] parser
-- arithmetic operations
+- [x] arithmetic operations(addition and subtraction / no operator precedence)
 - variables
 - if/else
 - functions
